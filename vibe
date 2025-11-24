@@ -1,0 +1,100 @@
+#!/usr/bin/env python3
+"""
+Vibe Coding Toolbox - Main CLI Entry Point
+
+A unified command-line interface for all vibe coding tools.
+"""
+
+import sys
+import os
+from pathlib import Path
+
+TOOLBOX_DIR = Path(__file__).parent
+
+COMMANDS = {
+    'scaffold': {
+        'script': 'tools/scaffold/scaffold.py',
+        'description': 'Scaffold new projects'
+    },
+    'generate': {
+        'script': 'tools/generate/generate.py',
+        'description': 'Generate code patterns'
+    },
+    'dev': {
+        'script': 'tools/dev/dev-server.py',
+        'description': 'Start development server'
+    },
+    'build': {
+        'script': 'tools/build/build.sh',
+        'description': 'Build your project',
+        'is_shell': True
+    },
+    'deploy': {
+        'script': 'tools/deploy/deploy.sh',
+        'description': 'Deploy your application',
+        'is_shell': True
+    }
+}
+
+
+def show_help():
+    """Show help message."""
+    print("""
+Vibe Coding Toolbox - CLI
+
+Usage: vibe <command> [options]
+
+Available commands:
+""")
+    for cmd, info in COMMANDS.items():
+        print(f"  {cmd:12} {info['description']}")
+    
+    print("""
+Examples:
+  vibe scaffold web my-app
+  vibe generate class python MyClass
+  vibe dev -d ./my-app -p 8000
+  vibe build
+  vibe deploy --target docker
+
+For command-specific help:
+  vibe <command> --help
+""")
+
+
+def main():
+    if len(sys.argv) < 2 or sys.argv[1] in ['-h', '--help', 'help']:
+        show_help()
+        return 0
+    
+    command = sys.argv[1]
+    
+    if command not in COMMANDS:
+        print(f"Error: Unknown command '{command}'")
+        print(f"Run 'vibe --help' for available commands")
+        return 1
+    
+    cmd_info = COMMANDS[command]
+    script_path = TOOLBOX_DIR / cmd_info['script']
+    
+    if not script_path.exists():
+        print(f"Error: Script not found: {script_path}")
+        return 1
+    
+    # Pass remaining arguments to the command
+    args = sys.argv[2:]
+    
+    if cmd_info.get('is_shell'):
+        # Execute shell script
+        import subprocess
+        result = subprocess.run(['bash', str(script_path)] + args)
+        return result.returncode
+    else:
+        # Execute Python script
+        import subprocess
+        result = subprocess.run([sys.executable, str(script_path)] + args)
+        return result.returncode
+
+
+if __name__ == '__main__':
+    sys.exit(main())
