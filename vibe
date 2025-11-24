@@ -89,14 +89,14 @@ def main():
     # Pass remaining arguments to the command
     args = sys.argv[2:]
     
+    import subprocess
+    
     if cmd_info.get('is_shell'):
         # Execute shell script
-        import subprocess
         result = subprocess.run(['bash', str(script_path)] + args)
         return result.returncode
     else:
         # Execute Python script
-        import subprocess
         result = subprocess.run([sys.executable, str(script_path)] + args)
         return result.returncode
 

@@ -47,7 +47,10 @@ def watch_directory(directory, interval=1):
         changed = [f for f in new_mtimes if new_mtimes.get(f) != mtimes.get(f)]
         if changed:
             print(f"\n[CHANGED] {len(changed)} file(s) modified")
-            for f in changed[:5]:  # Show first 5
+            # Show first 5 changed files
+            for i, f in enumerate(changed):
+                if i >= 5:
+                    break
                 print(f"  - {Path(f).name}")
             mtimes = new_mtimes
 

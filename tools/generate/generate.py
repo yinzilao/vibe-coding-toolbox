@@ -16,14 +16,14 @@ GENERATORS = {
 
 export const {name} = () => {{
   return (
-    <div className="{name.lower()}">
+    <div className="{str(name).lower()}">
       <h2>{name}</h2>
     </div>
   );
 }};
 ''',
         'vue': lambda name: f'''<template>
-  <div class="{name.lower()}">
+  <div class="{str(name).lower()}">
     <h2>{name}</h2>
   </div>
 </template>
@@ -35,7 +35,7 @@ export default {{
 </script>
 
 <style scoped>
-.{name.lower()} {{
+.{str(name).lower()} {{
   /* Add styles here */
 }}
 </style>
@@ -154,29 +154,29 @@ if __name__ == '__main__':
         self.next_id = 1
     
     def create(self, item):
-        """Create a new {name.lower()}."""
+        """Create a new {str(name).lower()}."""
         item['id'] = self.next_id
         self.items[self.next_id] = item
         self.next_id += 1
         return item
     
     def read(self, id):
-        """Read a {name.lower()} by ID."""
+        """Read a {str(name).lower()} by ID."""
         return self.items.get(id)
     
     def update(self, id, item):
-        """Update a {name.lower()}."""
+        """Update a {str(name).lower()}."""
         if id in self.items:
             self.items[id].update(item)
             return self.items[id]
         return None
     
     def delete(self, id):
-        """Delete a {name.lower()}."""
+        """Delete a {str(name).lower()}."""
         return self.items.pop(id, None)
     
     def list(self):
-        """List all {name.lower()}s."""
+        """List all {str(name).lower()}s."""
         return list(self.items.values())
 '''
     }

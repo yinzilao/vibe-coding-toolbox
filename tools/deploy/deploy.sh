@@ -106,7 +106,13 @@ DOCKERFILE
             exit 1
         fi
         
-        heroku create --stack heroku-22 || true
+        # Try to create app, but don't fail if it already exists
+        if ! heroku apps:info &> /dev/null; then
+            heroku create --stack heroku-22
+        else
+            echo "Using existing Heroku app"
+        fi
+        
         git push heroku main:main || git push heroku master:main
         echo "✅ Deployed to Heroku"
         ;;
