@@ -20,6 +20,11 @@ COMMANDS = {
         'script': 'tools/generate/generate.py',
         'description': 'Generate code patterns'
     },
+    'init': {
+        'script': 'tools/init/init.sh',
+        'description': 'Initialize existing project',
+        'is_shell': True
+    },
     'dev': {
         'script': 'tools/dev/dev-server.py',
         'description': 'Start development server'

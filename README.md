@@ -50,6 +50,15 @@ python3 tools/generate/generate.py test javascript MyComponent -o tests/my-compo
 python3 tools/generate/generate.py crud python Product -o src/repository.py
 ```
 
+### Initialize Existing Projects
+
+```bash
+# Add vibe tooling to an existing project
+bash tools/init/init.sh --all
+bash tools/init/init.sh --gitignore --docker
+bash tools/init/init.sh --configs
+```
+
 ### Development Server
 
 ```bash
@@ -96,6 +105,17 @@ Generate common code patterns:
 
 ```bash
 python3 tools/generate/generate.py [type] [language] [name] [-o output_file]
+```
+
+### 🎯 Init Tool (`tools/init/`)
+
+Add vibe tooling to existing projects:
+- `.gitignore` from template
+- Docker configuration
+- ESLint, Prettier, TypeScript configs
+
+```bash
+bash tools/init/init.sh [--gitignore] [--docker] [--configs] [--all]
 ```
 
 ### 🖥️ Dev Server (`tools/dev/`)
@@ -159,12 +179,15 @@ vibe-coding-toolbox/
 ├── tools/
 │   ├── scaffold/      # Project scaffolding
 │   ├── generate/      # Code generation
+│   ├── init/         # Initialize existing projects
 │   ├── dev/          # Development server
 │   ├── build/        # Build scripts
 │   └── deploy/       # Deployment helpers
 ├── templates/        # Configuration templates
 ├── configs/         # Tool configurations
 ├── examples/        # Usage examples
+├── vibe             # Main CLI entry point
+├── install.sh       # Installation script
 └── README.md        # This file
 ```
 
